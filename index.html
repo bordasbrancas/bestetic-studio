@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestetic Studio | Unhas • Sobrancelhas • Depilação • Facial</title>
+    <meta name="description" content="Bestetic Studio na Vila da Penha, Rio de Janeiro. Especialistas em Unhas, Sobrancelhas, Depilação e Estética Facial. Agende seu horário pelo WhatsApp.">
+    
+    <!-- Google Fonts: Cormorant Garamond (Serifada elegante) & Plus Jakarta Sans (Moderna e legível) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração de Cores e Fontes no Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#080808',
+                        charcoal: '#111111',
+                        carddark: '#161616',
+                        gold: {
+                            light: '#F3E5AB',
+                            champagne: '#E5C158',
+                            primary: '#D4AF37',
+                            metallic: '#C5A059',
+                            dark: '#997A2C'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #E5C158 0%, #D4AF37 50%, #AA822B 100%)',
+                        'gold-gradient-hover': 'linear-gradient(135deg, #F3E5AB 0%, #E5C158 50%, #C5A059 100%)',
+                        'dark-radial': 'radial-gradient(circle at top center, rgba(212, 175, 55, 0.12) 0%, rgba(8, 8, 8, 1) 70%)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos Customizados e Animações -->
+    <style>
+        body {
+            background-color: #080808;
+            color: #F5F5F5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Texto com gradiente dourado metálico */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B8860B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Borda sutil iluminada */
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gold-border-glow:hover {
+            border-color: rgba(212, 175, 55, 0.75);
+            box-shadow: 0 10px 35px -10px rgba(212, 175, 55, 0.22);
+            transform: translateY(-4px);
+        }
+
+        /* Efeito de revelação no scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Filtro escuro elegante para o iframe do Google Maps */
+        .map-dark-filter {
+            filter: grayscale(100%) invert(92%) contrast(88%) hue-rotate(180deg);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2A2A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-primary selection:text-obsidian">
+
+    <!-- ===================================================================== -->
+    <!-- CONFIGURAÇÕES RÁPIDAS (EDITE AQUI O WHATSAPP E INSTAGRAM DO STUDIO)   -->
+    <!-- ===================================================================== -->
+    <script>
+        const STUDIO_CONFIG = {
+            // Coloque o número com DDI (55) + DDD (21) + Número, apenas dígitos:
+            whatsappNumber: "5521999993604", 
+            // Link completo do perfil do Instagram:
+            instagramUrl: "https://www.instagram.com/besteticstudio/",
+            instagramHandle: "@besteticstudio",
+            // Mensagem padrão ao clicar nos botões gerais de agendamento:
+            defaultMessage: "Olá, Bestetic Studio! Gostaria de verificar horários disponíveis para agendamento.",
+            // Endereço para o Google Maps:
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Meriti,+930+-+Vila+da+Penha,+Rio+de+Janeiro+-+RJ,+21211-006"
+        };
+    </script>
+
+    <!-- ===================================================================== -->
+    <!-- 1. CABEÇALHO / NAVBAR FIXA                                            -->
+    <!-- ===================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/90 backdrop-blur-md border-b border-gold-primary/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo Oficial Bestetic Studio -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none" aria-label="Bestetic Studio Início">
+                    <div class="h-14 w-14 sm:h-16 sm:w-16 rounded-xl bg-black border border-gold-primary/35 overflow-hidden flex items-center justify-center p-1 group-hover:border-gold-primary transition-all shadow-lg">
+                        <img src="https://imgup.uk/i/Uv1Oq03J.jpg" 
+                             alt="Bestetic Studio Logo" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/120x120/080808/D4AF37?text=B';"
+                             class="w-full h-full object-contain">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-gold-gradient leading-none">
+                            BESTETIC
+                        </span>
+                        <span class="text-[10px] tracking-[0.35em] text-neutral-300 uppercase mt-1 font-medium">
+                            STUDIO
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-sm font-medium text-neutral-300 hover:text-gold-primary transition-colors">Início</a>
+                    <a href="#servicos" class="text-sm font-medium text-neutral-300 hover:text-gold-primary transition-colors">Serviços</a>
+                    <a href="#sobre" class="text-sm font-medium text-neutral-300 hover:text-gold-primary transition-colors">O Studio</a>
+                    <a href="#horarios-local" class="text-sm font-medium text-neutral-300 hover:text-gold-primary transition-colors">Horários & Local</a>
+                </nav>
+
+                <!-- Botões de Ação Desktop -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a data-instagram-link href="https://www.instagram.com/besteticstudio/" target="_blank" rel="noopener noreferrer" 
+                       class="p-2.5 rounded-full border border-gold-primary/30 text-gold-primary hover:bg-gold-primary/10 hover:border-gold-primary transition-all"
+                       title="Siga @besteticstudio no Instagram">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <button onclick="openWhatsApp()" 
+                            class="px-5 py-2.5 rounded-full bg-gold-gradient hover:bg-gold-gradient-hover text-obsidian font-semibold text-sm tracking-wide transition-all shadow-lg shadow-gold-primary/20 flex items-center gap-2 cursor-pointer">
+                        <span>Agendar Agora</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <div class="flex md:hidden items-center gap-2">
+                    <button onclick="openWhatsApp()" class="px-3.5 py-2 rounded-full bg-gold-gradient text-obsidian font-semibold text-xs">
+                        Agendar
+                    </button>
+                    <button id="mobile-menu-btn" type="button" class="p-2.5 rounded-lg text-gold-primary hover:bg-charcoal focus:outline-none" aria-label="Abrir menu">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal/98 border-b border-gold-primary/20 px-4 pt-2 pb-6 space-y-2">
+            <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-neutral-200 hover:text-gold-primary hover:bg-obsidian/50">Início</a>
+            <a href="#servicos" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-neutral-200 hover:text-gold-primary hover:bg-obsidian/50">Serviços</a>
+            <a href="#sobre" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-neutral-200 hover:text-gold-primary hover:bg-obsidian/50">O Studio</a>
+            <a href="#horarios-local" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-neutral-200 hover:text-gold-primary hover:bg-obsidian/50">Horários & Localização</a>
+            <div class="pt-3 border-t border-neutral-800 flex flex-col sm:flex-row gap-3">
+                <button onclick="openWhatsApp()" class="w-full py-3 rounded-xl bg-gold-gradient text-obsidian font-semibold text-sm text-center">
+                    Agendar pelo WhatsApp
+                </button>
+                <a data-instagram-link href="https://www.instagram.com/besteticstudio/" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl border border-gold-primary/40 text-gold-primary font-medium text-sm text-center">
+                    Seguir @besteticstudio
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION (DESTAQUE INICIAL)                                    -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-dark-radial">
+        <!-- Elementos decorativos dourados sutis ao fundo -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-gold-primary/10 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold-primary/40 to-transparent"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <!-- Badge de Localização e Especialidades -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal/90 border border-gold-primary/30 mb-8 reveal">
+                <span class="w-2 h-2 rounded-full bg-gold-primary animate-pulse"></span>
+                <span class="text-xs sm:text-sm tracking-widest uppercase text-gold-light font-medium">
+                    Vila da Penha • Rio de Janeiro
+                </span>
+            </div>
+
+            <!-- Título Principal -->
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.12] text-white mb-6 reveal">
+                Realce sua beleza natural com <span class="italic text-gold-gradient">elegância</span> e <span class="italic text-gold-gradient">exclusividade</span>
+            </h1>
+
+            <!-- Especialidades em Destaque -->
+            <p class="text-base sm:text-xl text-gold-champagne font-medium tracking-[0.18em] uppercase mb-5 reveal">
+                Unhas &bull; Sobrancelhas &bull; Depilação &bull; Facial
+            </p>
+
+            <!-- Subtítulo acolhedor -->
+            <p class="max-w-2xl mx-auto text-neutral-400 text-base sm:text-lg leading-relaxed mb-10 reveal">
+                Um espaço pensado para o seu bem-estar e autoestima. Protocolos personalizados, acabamento impecável e atendimento acolhedor no coração da Vila da Penha.
+            </p>
+
+            <!-- Botões de Ação (CTA) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+                <button onclick="openWhatsApp()" 
+                        class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold-gradient hover:bg-gold-gradient-hover text-obsidian font-bold text-base tracking-wide transition-all shadow-xl shadow-gold-primary/20 flex items-center justify-center gap-3 cursor-pointer">
+                    <!-- Ícone WhatsApp -->
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.332.996.844.844l3.033-.892A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                    <span>Agendar pelo WhatsApp</span>
+                </button>
+                
+                <a href="#servicos" 
+                   class="w-full sm:w-auto px-8 py-4 rounded-full border border-gold-primary/50 hover:border-gold-primary bg-charcoal/50 hover:bg-gold-primary/10 text-gold-light font-semibold text-base tracking-wide transition-all text-center">
+                    Conhecer Serviços
+                </a>
+            </div>
+
+            <!-- Indicador de Status Rápido na Hero -->
+            <div class="mt-12 inline-flex items-center gap-2.5 text-xs sm:text-sm text-neutral-400 reveal">
+                <span id="hero-status-dot" class="w-2.5 h-2.5 rounded-full bg-neutral-500"></span>
+                <span id="hero-status-text">Verificando horário de atendimento...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SEÇÃO DE SERVIÇOS                                                  -->
+    <!-- ===================================================================== -->
+    <section id="servicos" class="py-20 sm:py-28 bg-obsidian relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-gold-primary">Nossas Especialidades</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-3 mb-4">
+                    Cuidados pensados para <span class="italic text-gold-gradient">você</span>
+                </h2>
+                <div class="w-20 h-0.5 bg-gold-gradient mx-auto rounded-full mb-5"></div>
+                <p class="text-neutral-400 text-sm sm:text-base">
+                    Selecione o procedimento desejado e agende diretamente com a nossa equipe pelo WhatsApp de forma rápida e personalizada.
+                </p>
+            </div>
+
+            <!-- Grid dos 4 Serviços -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+                
+                <!-- Card 1: Unhas -->
+                <div class="bg-carddark rounded-2xl p-7 gold-border-glow flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-obsidian border border-gold-primary/30 flex items-center justify-center text-gold-primary mb-6">
+                            <!-- Ícone Minimalista Unhas / Brilho -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-white mb-3">Unhas</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            Manicure, pedicure, esmaltação em gel, alongamentos e nail art delicada com acabamento impecável e alta durabilidade.
+                        </p>
+                    </div>
+                    <button onclick="openWhatsApp('Olá, Bestetic Studio! Gostaria de agendar um horário para *Unhas*.')" 
+                            class="w-full py-3 px-4 rounded-xl border border-gold-primary/40 hover:bg-gold-gradient hover:text-obsidian hover:border-transparent text-gold-light text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Agendar este serviço</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <!-- Card 2: Sobrancelhas -->
+                <div class="bg-carddark rounded-2xl p-7 gold-border-glow flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-obsidian border border-gold-primary/30 flex items-center justify-center text-gold-primary mb-6">
+                            <!-- Ícone Minimalista Olhar / Sobrancelhas -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-white mb-3">Sobrancelhas</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            Design personalizado respeitando a simetria do seu rosto, aplicação de henna, brow lamination e cuidados para realçar o olhar.
+                        </p>
+                    </div>
+                    <button onclick="openWhatsApp('Olá, Bestetic Studio! Gostaria de agendar um horário para *Sobrancelhas*.')" 
+                            class="w-full py-3 px-4 rounded-xl border border-gold-primary/40 hover:bg-gold-gradient hover:text-obsidian hover:border-transparent text-gold-light text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Agendar este serviço</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <!-- Card 3: Depilação -->
+                <div class="bg-carddark rounded-2xl p-7 gold-border-glow flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-obsidian border border-gold-primary/30 flex items-center justify-center text-gold-primary mb-6">
+                            <!-- Ícone Minimalista Suavidade / Pluma -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20.24 12.24a6 6 0 00-8.49-8.49L5 10.5V19h8.5z"/>
+                                <line x1="16" y1="8" x2="2" y2="22" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="17.5" y1="15" x2="9" y2="15" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-white mb-3">Depilação</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            Técnicas suaves, higiênicas e eficientes que proporcionam conforto durante o procedimento e uma pele lisa, macia e bem cuidada.
+                        </p>
+                    </div>
+                    <button onclick="openWhatsApp('Olá, Bestetic Studio! Gostaria de agendar um horário para *Depilação*.')" 
+                            class="w-full py-3 px-4 rounded-xl border border-gold-primary/40 hover:bg-gold-gradient hover:text-obsidian hover:border-transparent text-gold-light text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Agendar este serviço</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <!-- Card 4: Estética Facial -->
+                <div class="bg-carddark rounded-2xl p-7 gold-border-glow flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-obsidian border border-gold-primary/30 flex items-center justify-center text-gold-primary mb-6">
+                            <!-- Ícone Minimalista Facial / Flor de Lótus / Brilho -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3 4 5.5 4 8a4 4 0 11-8 0c0-2.5 1.5-5 4-8z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5.5 10c1.5 1 3 2.5 3 4.5a3.5 3.5 0 01-5.5 2.8C2.2 15.8 3 12 5.5 10z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 10c-1.5 1-3 2.5-3 4.5a3.5 3.5 0 005.5 2.8c.8-1.5 0-5.3-2.5-7.3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-white mb-3">Estética Facial</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            Limpeza de pele profunda, hidratação intensiva e protocolos revitalizantes para devolver o viço, a luminosidade e a saúde do rosto.
+                        </p>
+                    </div>
+                    <button onclick="openWhatsApp('Olá, Bestetic Studio! Gostaria de agendar um horário para *Estética Facial*.')" 
+                            class="w-full py-3 px-4 rounded-xl border border-gold-primary/40 hover:bg-gold-gradient hover:text-obsidian hover:border-transparent text-gold-light text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Agendar este serviço</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SEÇÃO SOBRE / EXPERIÊNCIA BESTETIC                                 -->
+    <!-- ===================================================================== -->
+    <section id="sobre" class="py-20 sm:py-28 bg-charcoal border-y border-gold-primary/15 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Elemento Visual Sofisticado (Logo Oficial da Marca em Destaque) -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative rounded-3xl p-8 sm:p-10 bg-black border border-gold-primary/30 shadow-2xl text-center overflow-hidden">
+                        <div class="absolute -top-20 -right-20 w-56 h-56 bg-gold-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-20 -left-20 w-56 h-56 bg-gold-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+                        
+                        <!-- Imagem Oficial da Logo -->
+                        <div class="w-44 h-44 sm:w-52 sm:h-52 mx-auto mb-5 rounded-2xl overflow-hidden flex items-center justify-center">
+                            <img src="https://imgup.uk/i/Uv1Oq03J.jpg" 
+                                 alt="Bestetic Studio Logo Oficial" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/300x300/080808/D4AF37?text=Bestetic+Studio';"
+                                 class="w-full h-full object-contain">
+                        </div>
+
+                        <p class="text-xs tracking-[0.45em] text-neutral-400 uppercase mb-5">STUDIO</p>
+                        
+                        <div class="w-16 h-px bg-gold-primary/40 mx-auto mb-5"></div>
+                        
+                        <p class="font-serif italic text-xl text-gold-light">
+                            "Seu momento de pausa, cuidado e renovação."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Texto Institucional / Diferenciais -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <span class="text-xs font-semibold tracking-[0.3em] uppercase text-gold-primary">A Experiência Bestetic</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white leading-tight">
+                        Mais do que estética, um refúgio de <span class="italic text-gold-gradient">autocuidado</span> na Vila da Penha
+                    </h2>
+                    <p class="text-neutral-300 text-base leading-relaxed">
+                        No <strong class="text-gold-light font-medium">Bestetic Studio</strong>, acreditamos que cada detalhe faz a diferença. Nosso espaço na Av. Meriti foi cuidadosamente preparado para oferecer conforto, privacidade e resultados que valorizam a sua beleza única.
+                    </p>
+                    <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+                        Trabalhamos com hora marcada via WhatsApp para garantir pontualidade e atenção total a você, unindo produtos de alta performance a um atendimento acolhedor e minucioso.
+                    </p>
+
+                    <!-- Pilares do Studio -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="p-4 rounded-xl bg-obsidian/70 border border-gold-primary/20">
+                            <p class="font-serif text-xl text-gold-primary font-semibold mb-1">Hora Marcada</p>
+                            <p class="text-xs text-neutral-400">Agendamento ágil pelo WhatsApp sem espera.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-obsidian/70 border border-gold-primary/20">
+                            <p class="font-serif text-xl text-gold-primary font-semibold mb-1">Biossegurança</p>
+                            <p class="text-xs text-neutral-400">Protocolos rigorosos de higiene e esterilização.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-obsidian/70 border border-gold-primary/20">
+                            <p class="font-serif text-xl text-gold-primary font-semibold mb-1">Fácil Acesso</p>
+                            <p class="text-xs text-neutral-400">Localização privilegiada na Av. Meriti, Loja 2.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SEÇÃO HORÁRIOS DE FUNCIONAMENTO & LOCALIZAÇÃO                      -->
+    <!-- ===================================================================== -->
+    <section id="horarios-local" class="py-20 sm:py-28 bg-obsidian relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-gold-primary">Visite-nos</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-3 mb-4">
+                    Horários & <span class="italic text-gold-gradient">Localização</span>
+                </h2>
+                <div class="w-20 h-0.5 bg-gold-gradient mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                
+                <!-- Card 1: Nossos Horários -->
+                <div class="bg-carddark rounded-3xl p-8 sm:p-10 border border-gold-primary/30 flex flex-col justify-between shadow-xl reveal">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-obsidian border border-gold-primary/30 flex items-center justify-center text-gold-primary">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Nossos Horários</h3>
+                            </div>
+
+                            <!-- Badge Dinâmico Aberto / Fechado -->
+                            <div id="status-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-neutral-800 text-neutral-300 border border-neutral-700">
+                                <span id="status-dot" class="w-2 h-2 rounded-full bg-neutral-400"></span>
+                                <span id="status-label">Verificando...</span>
+                            </div>
+                        </div>
+
+                        <!-- Tabela de Horários -->
+                        <ul class="space-y-3.5 text-sm sm:text-base">
+                            <li id="day-2" class="flex items-center justify-between py-2.5 px-4 rounded-xl bg-obsidian/60 border border-neutral-800/80">
+                                <span class="text-neutral-300 font-medium">Terça-feira</span>
+                                <span class="text-gold-light font-semibold">10:00 – 20:00</span>
+                            </li>
+                            <li id="day-3" class="flex items-center justify-between py-2.5 px-4 rounded-xl bg-obsidian/60 border border-neutral-800/80">
+                                <span class="text-neutral-300 font-medium">Quarta-feira</span>
+                                <span class="text-gold-light font-semibold">10:00 – 20:00</span>
+                            </li>
+                            <li id="day-4" class="flex items-center justify-between py-2.5 px-4 rounded-xl bg-obsidian/60 border border-neutral-800/80">
+                                <span class="text-neutral-300 font-medium">Quinta-feira</span>
+                                <span class="text-gold-light font-semibold">10:00 – 20:00</span>
+                            </li>
+                            <li id="day-5" class="flex items-center justify-between py-2.5 px-4 rounded-xl bg-obsidian/60 border border-neutral-800/80">
+                                <span class="text-neutral-300 font-medium">Sexta-feira</span>
+                                <span class="text-gold-light font-semibold">10:00 – 20:00</span>
+                            </li>
+                            <li id="day-6" class="flex items-center justify-between py-2.5 px-4 rounded-xl bg-obsidian/60 border border-neutral-800/80">
+                                <span class="text-neutral-300 font-medium">Sábado</span>
+                                <span class="text-gold-light font-semibold">09:00 – 19:00</span>
+                            </li>
+                            <li id="day-0-1" class="flex items-center justify-between py-2.5 px-4 rounded-xl bg-obsidian/40 border border-neutral-800/50">
+                                <span class="text-neutral-400">Domingo, Segunda e Feriados</span>
+                                <span class="text-neutral-500 font-medium uppercase text-xs tracking-wider">Fechado</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-xs text-neutral-400 text-center sm:text-left">
+                            Atendimento mediante agendamento prévio via WhatsApp.
+                        </p>
+                        <button onclick="openWhatsApp()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gold-gradient hover:bg-gold-gradient-hover text-obsidian font-semibold text-sm transition-all cursor-pointer shrink-0">
+                            Reservar Horário
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Endereço & Mapa -->
+                <div class="bg-carddark rounded-3xl p-8 sm:p-10 border border-gold-primary/30 flex flex-col justify-between shadow-xl reveal">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-11 h-11 rounded-xl bg-obsidian border border-gold-primary/30 flex items-center justify-center text-gold-primary">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Onde Estamos</h3>
+                        </div>
+
+                        <p class="text-neutral-200 text-base sm:text-lg font-medium mb-1">
+                            Av. Meriti, 930 - Loja 2
+                        </p>
+                        <p class="text-neutral-400 text-sm mb-6">
+                            Vila da Penha, Rio de Janeiro - RJ &bull; CEP: 21211-006
+                        </p>
+
+                        <!-- Mapa Incorporado Estilizado -->
+                        <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-gold-primary/25 relative bg-obsidian">
+                            <iframe 
+                                title="Mapa Bestetic Studio - Vila da Penha"
+                                src="https://maps.google.com/maps?q=Av.%20Meriti,%20930%20-%20Vila%20da%20Penha,%20Rio%20de%20Janeiro%20-%20RJ&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                class="w-full h-full border-0 map-dark-filter"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-neutral-800 flex flex-col sm:flex-row gap-3">
+                        <a data-maps-link href="#" target="_blank" rel="noopener noreferrer" 
+                           class="w-full py-3 px-5 rounded-xl border border-gold-primary/50 hover:bg-gold-primary/10 text-gold-light font-semibold text-sm text-center transition-all flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 text-gold-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            <span>Abrir no Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. CHAMADA FINAL (CTA) & RODAPÉ                                       -->
+    <!-- ===================================================================== -->
+    <section class="py-16 sm:py-24 bg-charcoal border-t border-gold-primary/20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-dark-radial opacity-70 pointer-events-none"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center reveal">
+            <span class="inline-block text-xs font-semibold tracking-[0.28em] uppercase text-gold-primary mb-3">
+                @besteticstudio
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mb-5">
+                Pronta para realçar ainda mais a sua <span class="italic text-gold-gradient">beleza</span>?
+            </h2>
+            <p class="text-neutral-300 text-base sm:text-lg max-w-xl mx-auto mb-9">
+                Acompanhe nossos resultados e novidades no Instagram <strong class="text-gold-light font-medium">@besteticstudio</strong> ou fale diretamente conosco pelo WhatsApp para garantir o seu horário.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openWhatsApp()" 
+                        class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold-gradient hover:bg-gold-gradient-hover text-obsidian font-bold text-base shadow-lg shadow-gold-primary/20 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.332.996.844.844l3.033-.892A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                    <span>Falar no WhatsApp</span>
+                </button>
+                <a data-instagram-link href="https://www.instagram.com/besteticstudio/" target="_blank" rel="noopener noreferrer" 
+                   class="w-full sm:w-auto px-8 py-4 rounded-full border border-gold-primary/50 hover:border-gold-primary bg-obsidian/60 hover:bg-gold-primary/10 text-gold-light font-semibold text-base transition-all flex items-center justify-center gap-2.5">
+                    <svg class="w-5 h-5 text-gold-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    <span>Seguir @besteticstudio</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-obsidian border-t border-neutral-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <!-- Logo Rodapé -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-black border border-gold-primary/35 overflow-hidden flex items-center justify-center p-1">
+                        <img src="https://imgup.uk/i/Uv1Oq03J.jpg" 
+                             alt="Bestetic Studio Logo" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/100x100/080808/D4AF37?text=B';"
+                             class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg font-bold tracking-wider text-gold-gradient block leading-none">BESTETIC STUDIO</span>
+                        <span class="text-xs text-neutral-500">Unhas &bull; Sobrancelhas &bull; Depilação &bull; Facial</span>
+                    </div>
+                </div>
+
+                <!-- Endereço Resumido -->
+                <p class="text-xs sm:text-sm text-neutral-400 text-center">
+                    Av. Meriti, 930 - Lj 2 - Vila da Penha, Rio de Janeiro - RJ, 21211-006
+                </p>
+
+                <!-- Links Sociais -->
+                <div class="flex items-center gap-4">
+                    <a data-instagram-link href="https://www.instagram.com/besteticstudio/" target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-gold-primary transition-colors text-sm">
+                        @besteticstudio
+                    </a>
+                    <span class="text-neutral-700">&bull;</span>
+                    <button onclick="openWhatsApp()" class="text-neutral-400 hover:text-gold-primary transition-colors text-sm cursor-pointer">
+                        WhatsApp
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-neutral-900 text-center text-xs text-neutral-600">
+                &copy; <span id="current-year"></span> Bestetic Studio. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP (CANTO INFERIOR DIREITO)                  -->
+    <!-- ===================================================================== -->
+    <button onclick="openWhatsApp()" 
+            aria-label="Agendar pelo WhatsApp"
+            title="Agendar pelo WhatsApp"
+            class="fixed bottom-6 right-6 z-40 group flex items-center gap-3 bg-charcoal/95 hover:bg-obsidian border border-gold-primary/60 hover:border-gold-primary text-white pl-4 pr-4 py-3.5 rounded-full shadow-2xl shadow-black/80 transition-all duration-300 hover:scale-105 cursor-pointer">
+        <span class="hidden sm:inline text-xs font-semibold tracking-wide text-gold-light">Agendar WhatsApp</span>
+        <div class="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-obsidian">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.332.996.844.844l3.033-.892A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        </div>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPTS INTERATIVOS (WHATSAPP, HORÁRIO EM TEMPO REAL E ANIMAÇÕES)     -->
+    <!-- ===================================================================== -->
+    <script>
+        // Função para abrir o WhatsApp com mensagem personalizada
+        function openWhatsApp(customMessage) {
+            const text = encodeURIComponent(customMessage || STUDIO_CONFIG.defaultMessage);
+            const url = `https://api.whatsapp.com/send/?phone=${STUDIO_CONFIG.whatsappNumber}&text=${text}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Atualiza links dinâmicos de Instagram e Maps
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            document.querySelectorAll('[data-instagram-link]').forEach(el => {
+                el.href = STUDIO_CONFIG.instagramUrl;
+            });
+
+            document.querySelectorAll('[data-maps-link]').forEach(el => {
+                el.href = STUDIO_CONFIG.mapsUrl;
+            });
+
+            // Controle do Menu Mobile
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            mobileBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden', isHidden);
+                iconClose.classList.toggle('hidden', !isHidden);
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                });
+            });
+
+            // Verificação dinâmica de horário de funcionamento (Fuso horário de São Paulo/Rio)
+            updateBusinessStatus();
+            setInterval(updateBusinessStatus, 60000); // Atualiza a cada minuto
+
+            // Animação suave ao rolar a página (Intersection Observer)
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            reveals.forEach(el => observer.observe(el));
+        });
+
+        function updateBusinessStatus() {
+            // Obtém a hora atual no fuso de Brasília/Rio de Janeiro
+            const now = new Date();
+            const brTime = new Date(now.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+            const day = brTime.getDay(); // 0 = Domingo, 1 = Segunda, 2 = Terça ... 6 = Sábado
+            const hour = brTime.getHours();
+            const minutes = brTime.getMinutes();
+            const currentTimeFloat = hour + minutes / 60;
+
+            let isOpen = false;
+            let statusText = "Fechado no momento";
+
+            // Terça (2) a Sexta (5): 10:00 às 20:00
+            if (day >= 2 && day <= 5) {
+                if (currentTimeFloat >= 10 && currentTimeFloat < 20) {
+                    isOpen = true;
+                    statusText = "Aberto agora • Fecha às 20:00";
+                } else if (currentTimeFloat < 10) {
+                    statusText = "Fechado • Abre hoje às 10:00";
+                } else {
+                    statusText = day === 5 ? "Fechado • Abre sábado às 09:00" : "Fechado • Abre amanhã às 10:00";
+                }
+            }
+            // Sábado (6): 09:00 às 19:00
+            else if (day === 6) {
+                if (currentTimeFloat >= 9 && currentTimeFloat < 19) {
+                    isOpen = true;
+                    statusText = "Aberto agora • Fecha às 19:00";
+                } else if (currentTimeFloat < 9) {
+                    statusText = "Fechado • Abre hoje às 09:00";
+                } else {
+                    statusText = "Fechado • Abre terça às 10:00";
+                }
+            }
+            // Domingo (0) e Segunda (1): Fechado
+            else {
+                statusText = "Fechado • Abre terça-feira às 10:00";
+            }
+
+            // Destaca o dia atual na lista de horários
+            const dayElement = (day === 0 || day === 1) ? document.getElementById('day-0-1') : document.getElementById(`day-${day}`);
+            if (dayElement) {
+                dayElement.classList.remove('border-neutral-800/80', 'border-neutral-800/50');
+                dayElement.classList.add('border-gold-primary/60', 'bg-gold-primary/5');
+            }
+
+            // Atualiza badges na Hero e na seção de Horários
+            const badge = document.getElementById('status-badge');
+            const dot = document.getElementById('status-dot');
+            const label = document.getElementById('status-label');
+            const heroDot = document.getElementById('hero-status-dot');
+            const heroText = document.getElementById('hero-status-text');
+
+            if (isOpen) {
+                badge.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-500/40";
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                label.textContent = "Aberto agora";
+
+                heroDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
+                heroText.textContent = statusText;
+            } else {
+                badge.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-neutral-900 text-neutral-400 border border-neutral-700";
+                dot.className = "w-2 h-2 rounded-full bg-amber-500/80";
+                label.textContent = "Fechado no momento";
+
+                heroDot.className = "w-2.5 h-2.5 rounded-full bg-amber-500/80";
+                heroText.textContent = statusText;
+            }
+        }
+    </script>
+</body>
+</html>
